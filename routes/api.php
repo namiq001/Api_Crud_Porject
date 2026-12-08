@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\OperatorChatController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReviewController;
@@ -42,6 +44,20 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/products/{id}/favorite', [FavoriteController::class, 'add']);
     Route::delete('/products/{id}/favorite', [FavoriteController::class, 'remove']);
+
+    // User chat
+    Route::middleware('role:user')->group(function () {
+        Route::get('/chat', [ChatController::class, 'show']);
+        Route::get('/chat/messages', [ChatController::class, 'messages']);
+        Route::post('/chat/messages', [ChatController::class, 'send']);
+    });
+
+    // Operator (operator + admin)
+    Route::middleware('role:operator,admin')->group(function () {
+        Route::get('/operator/chats', [OperatorChatController::class, 'index']);
+        Route::get('/operator/chats/{id}/messages', [OperatorChatController::class, 'messages']);
+        Route::post('/operator/chats/{id}/messages', [OperatorChatController::class, 'send']);
+    });
 });
 
 // admin

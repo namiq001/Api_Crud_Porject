@@ -72,7 +72,13 @@ page          -	?page=2          -	Səhifə nömrəsi
 
 php artisan serve --host=0.0.0.0 --port=8000
 
+php artisan make:model Conversation -m
+php artisan make:model Message -m
+php artisan make:middleware RoleMiddleware
+php artisan make:controller ChatController
+php artisan make:controller OperatorChatController
 
+php artisan migrate
 
 
 
